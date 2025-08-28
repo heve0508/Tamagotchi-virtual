@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamagotchi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
+</head>
+<body>
+    <div class="tamagotchi-container">
+        <div class="tamagotchi-display">
+            <h1 class="pet-name" id="pet-name">Ovo</h1>
+            <div class="pet-image" id="pet-image"></div>
+            <span class="pet-mood" id="pet-mood">🤩</span>
+        </div>
+        <div class="status-panel">
+            <div class="status-item">
+                <span class="status-icon">🍽️</span>
+                <span>Fome: </span><span class="status-value" id="status-hunger">100%</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">😊</span>
+                <span>Felicidade: </span><span class="status-value" id="status-happiness">100%</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">⚡️</span>
+                <span>Energia: </span><span class="status-value" id="status-energy">100%</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">🧼</span>
+                <span>Higiene: </span><span class="status-value" id="status-cleanliness">100%</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">🎂</span>
+                <span>Idade: </span><span class="status-value" id="status-age">0 dias</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">❤️</span>
+                <span>Saúde: </span><span class="status-value" id="status-health">100%</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">🏆</span>
+                <span>XP: </span><span class="status-value" id="status-xp-level">Nível: Ovo</span>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="action-button" id="action-feed">Alimentar</button>
+            <button class="action-button" id="action-play">Brincar</button>
+            <button class="action-button" id="action-sleep">Dormir</button>
+            <button class="action-button" id="action-clean">Limpar</button>
+            <button class="action-button" id="action-customize">Personalizar</button>
+        </div>
+        <div class="game-controls">
+            <button class="game-button" id="save-game-btn">Salvar Jogo</button>
+            <button class="game-button" id="load-game-btn">Carregar Jogo</button>
+            <button class="game-button danger" id="reset-game-btn">Reiniciar Jogo</button>
+        </div>
+    </div>
+
+    <div id="message-box" class="modal">
+        <div class="modal-content">
+            <p id="message-text"></p>
+            <button class="action-button" id="close-message-btn">Fechar</button>
+        </div>
+    </div>
+
+    <div id="customize-modal" class="modal">
+        <div class="modal-content">
+            <h2>Personalizar Tamagotchi</h2>
+            <label for="pet-name-input">Nome do Pet:</label>
+            <input type="text" id="pet-name-input">
+            <h3>Cor de Fundo:</h3>
+            <div class="color-options">
+                <button class="color-option" data-color="#f8f9fa"></button>
+                <button class="color-option" data-color="#ffcccb"></button>
+                <button class="color-option" data-color="#ccffcc"></button>
+                <button class="color-option" data-color="#ccccff"></button>
+            </div>
+            <button class="action-button" id="save-customize-btn">Salvar</button>
+            <button class="action-button" id="close-customize-btn">Fechar</button>
+        </div>
+    </div>
+
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <h2>Escolha um Jogo</h2>
+            <div class="game-options">
+                <button class="action-button" id="game-flappy-bird">Flappy Bird</button>
+                <button class="action-button" id="game-aventura">Aventura</button>
+                <button class="action-button" id="game-sudoku">Sudoku</button>
+                <button class="action-button" id="close-game-modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="flappy-bird-modal" class="modal">
+        <div class="modal-content">
+            <h2>Flappy Bird</h2>
+            <p id="flappy-score">Pontuação: 0</p>
+            <div id="flappy-bird-canvas"></div>
+            <div id="flappy-gameover-buttons" style="display: none;">
+                <button class="action-button" id="flappy-restart-btn">Jogar Novamente</button>
+                <button class="action-button" id="flappy-close-btn">Fechar</button>
+            </div>
+            <button class="action-button" id="close-flappy-bird">Fechar</button>
+        </div>
+    </div>
+
+    <div id="aventura-modal" class="modal">
+        <div class="modal-content">
+            <h2>Aventura</h2>
+            <p id="aventura-level">Nível: 1</p>
+            <div id="aventura-canvas"></div>
+            <div id="aventura-complete-buttons" style="display: none;">
+                <button class="action-button" id="aventura-restart-btn">Reiniciar Nível</button>
+                <button class="action-button" id="aventura-next-btn">Próximo Nível</button>
+                <button class="action-button" id="aventura-close-btn">Fechar</button>
+            </div>
+            <button class="action-button" id="close-aventura">Fechar</button>
+        </div>
+    </div>
+
+    <div id="sudoku-modal" class="modal">
+        <div class="modal-content">
+            <h2>Sudoku</h2>
+            <p id="sudoku-timer">Tempo: 00:00</p>
+            <div id="sudoku-difficulty" class="game-options">
+                <button id="sudoku-easy-btn" class="action-button">Fácil</button>
+                <button id="sudoku-medium-btn" class="action-button">Médio</button>
+                <button id="sudoku-hard-btn" class="action-button">Difícil</button>
+            </div>
+            <div id="sudoku-canvas"></div>
+            <button id="close-sudoku" class="action-button">Fechar</button>
+            <div id="sudoku-complete-buttons" style="display: none;">
+                <button id="sudoku-restart-btn" class="action-button">Reiniciar</button>
+                <button id="sudoku-close-btn" class="action-button">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
